@@ -30,10 +30,10 @@ Add `Accounts.framework` (*not need for AppleTv*).
 
 Add `AppKit.framework` (*only for Mac OS X*).	
 
-###Step 6: Set the license key
+###Step 5: Set the license key
 ---
 Set the property named `licenseKey` with your license code (*only for test on your devices or publishing the app, not needed for run the app in simulator mode*).
 9.
 
-###Step 7: Ready to go!
+###Step 6: Ready to go!
 At this point, everything's in place for you to start using SOAPEngine. Just #import the headers for the classes you need and get to it!
