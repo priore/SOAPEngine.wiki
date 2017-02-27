@@ -11,3 +11,4 @@ Programming
 * [Delegates Programming](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Delegates)
 * [Notifications Programming](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Notifications)
 * [Block's Programming](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Block's)
+* [Synchronous requests](https://github.com/priore/SOAPEngine/wiki/How-to-use-for-synchronous-requests)
