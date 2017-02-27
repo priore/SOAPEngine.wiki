@@ -8,5 +8,6 @@ Integration
 * [Swift Integration](https://github.com/priore/SOAPEngine/wiki/Integrating-SOAPEngine-with-a-Swift-project)
 
 Programming
-* [Delegates Programmaing](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Delegates)
+* [Delegates Programming](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Delegates)
+* [Notifications Programming](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Notifications)
 * [Block's Programming](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Block's)
