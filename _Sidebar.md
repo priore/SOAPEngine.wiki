@@ -15,3 +15,8 @@ Programming
 
 Objective-C
 * [W3Schools example](https://github.com/priore/SOAPEngine/wiki/W3Schools-example)
+* _other examples soon..._
+
+Swift 3.0
+* [W3Schools example](https://github.com/priore/SOAPEngine/wiki/W3Schools-example-with-Swift)
+* _other examples soon..._
