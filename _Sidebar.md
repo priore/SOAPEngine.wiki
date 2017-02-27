@@ -1,7 +1,7 @@
-> [Home](https://github.com/priore/SOAPEngine/wiki)
+## SOAPEngine
 
 > Installation
-* [Standard Installation](https://github.com/priore/SOAPEngine/wiki/Standard-Installation)
+* [Standard Installation](https://github.com/priore/SOAPEngine/wiki/Standard-Installation) 
 * [Cocoapods Installation](https://github.com/priore/SOAPEngine/wiki/Cocoapods-Installation-guide)
 
 > Integration
