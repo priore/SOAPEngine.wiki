@@ -24,3 +24,6 @@ Swift 3.0
 * [Celsius to Fahrenheit example](https://github.com/priore/SOAPEngine/wiki/Celsius-to-Fahrenheit-Swift-example)
 * [PayPal example](https://github.com/priore/SOAPEngine/wiki/PayPal-example-with-Swift)
 * _other examples soon..._
+
+Tips and Tricks
+* [Optimize the performance of the XML parser](https://github.com/priore/SOAPEngine/wiki/Optimize-the-performance-of-the-XML-parser)
