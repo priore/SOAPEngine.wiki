@@ -26,4 +26,4 @@ Swift 3.0
 * _other examples soon..._
 
 Tips and Tricks
-* [Optimize the performance of the XML parser](https://github.com/priore/SOAPEngine/wiki/Optimize-the-performance-of-the-XML-parser)
+* [Improve the performance of the XML parser](https://github.com/priore/SOAPEngine/wiki/Improve-the-performance-of-the-XML-parser)
