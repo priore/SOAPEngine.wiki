@@ -14,6 +14,10 @@ This wiki contains additional development information and links to projects and 
 ### Properties
 * [Properties list](https://github.com/priore/SOAPEngine/wiki/Properties)
 
+### Methods
+* [List of methods that return values](https://github.com/priore/SOAPEngine/wiki/Methods-return-values)
+* [List of methods that setting values](https://github.com/priore/SOAPEngine/wiki/Methods-setting-values)
+
 ### Programming
 
 * [Block's Programming](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Block's)
