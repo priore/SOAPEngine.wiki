@@ -1,7 +1,39 @@
+## Overview
+
+This framework includes the ability to manage the flow through the iOS notification center, to make the code independent of the controller.
+
+## Notification descriptions
+
+| Notification name | Description |
+|---|---|---|---|---|
+|SOAPEngineDidFinishLoadingNotification|generate when all data are been downloaded and parsed|
+|SOAPEngineDidFailWithErrorNotification|generate when error occurs|
+|SOAPEngineDidReceiveResponseCodeNotification|generate when received a response from server|
+|SOAPEngineDidBeforeSendingURLRequestNotification|generated before sending request|
+|SOAPEngineDidBeforeParsingResponseStringNotification|generated before parsing received data|
+|SOAPEngineDidReceiveDataSizeNotification|generated during data reception|
+|SOAPEngineDidSendDataSizeNotification|generated when sending data|
+
+## Notification keys
+
+| UserInfo Key name | Description | Value type |
+|---|---|---|---|---|
+|SOAPEngineStatusCodeKey|response status code|NSNumber|
+|SOAPEngineXMLResponseKey|response xml|NSString|
+|SOAPEngineXMLDictionaryKey|response dictionary|NSDictionary|
+|SOAPEngineXMLDatayKey|response data|NSData|
+|SOAPEngineURLRequestKey|http request|NSURLRequest|
+|SOAPEngineURLResponseKey|http response|NSURLResponse|
+|SOAPEngineErrorKey|errors|NSError|
+|SOAPEngineDataSizeKey|send/receive data size|NSNumber|
+|SOAPEngineTotalDataSizeKey|send/receive total data size|NSNumber|
+
+
+## Sample _(short)_
+
+
 ``` objective-c
 	#import <SOAPEngine64/SOAPEngine.h>
-	//#import <SOAPEngineOSX/SOAPEngine.h>
-	//#import <SOAPEngineTV/SOAPEngine.h>
 
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(soapDidFinishLoading:)
 		name:SOAPEngineDidFinishLoadingNotification object:nil];
@@ -10,9 +42,6 @@
 
 	// standard soap service (.asmx)
 	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
-	soap.delegate = self; // use SOAPEngineDelegate
-	//soap.responseHeader = YES; // only for not Microsoft standard services (like Apache server)
 
 	// each single value
 	[soap setValue:@"my-value1" forKey:@"Param1"];

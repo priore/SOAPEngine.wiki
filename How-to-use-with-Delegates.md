@@ -1,13 +1,27 @@
+## Overview
+
+This framework includes the ability to manage the flow through the iOS delegates, to make the code dependent of the module where resides.
+
+|Delegate name|Description|Data types|
+|---|---|---|
+|didFinishLoading|generate when all data are been downloaded and parsed|NSString|
+|didFinishLoadingWithDictionary|generate when all data are been downloaded and parsed|NSDictionary|
+|didFailWithError|generate when error occurs|NSError|
+|didReceiveDataSize|generated during data reception|NSUInteger|
+|didSendDataSize|generated when sending data|NSUInteger|
+|didReceiveResponseCode|generate when received a response from server|NSInteger|
+|didBeforeSendingURLRequest|generated before sending request|NSURLRequest|
+|didBeforeParsingResponseData|generated before parsing received data|NSData|
+|didBeforeParsingResponseString|generated before parsing received data|NSString|
+
+## Sample
+
 ``` objective-c
 	#import <SOAPEngine64/SOAPEngine.h>
-	//#import <SOAPEngineOSX/SOAPEngine.h>
-	//#import <SOAPEngineTV/SOAPEngine.h>
 
 	// standard soap service (.asmx)
 	SOAPEngine *soap = [[SOAPEngine alloc] init];
-	soap.userAgent = @"SOAPEngine";
 	soap.delegate = self; // use SOAPEngineDelegate
-	//soap.responseHeader = YES; // only for not Microsoft standard services (like Apache server)
 
 	// each single value
 	[soap setValue:@"my-value1" forKey:@"Param1"];
@@ -23,9 +37,28 @@
 	    NSLog(@"%@", error);
 	}
 
-	- (void)soapEngine:(SOAPEngine *)soapEngine didFinishLoading:(NSString *)stringXML dictionary:(NSDictionary *)dict
+	- ((void)soapEngine:(SOAPEngine*)soapEngine didFinishLoadingWithDictionary:(NSDictionary*)dict data:(NSData*)data
 	{
 	    NSLog(@"%@", dict);
+	}
+	
+	- (BOOL)soapEngine:(SOAPEngine *)soapEngine didReceiveResponseCode:(NSInteger)statusCode
+	{
+		// return NO if you want to stop the continuation
+		return YES;
+	}
+	
+	- (NSMutableURLRequest*)soapEngine:(SOAPEngine*)soapEngine didBeforeSendingURLRequest:(NSMutableURLRequest*)request
+	{
+		// edit 'request' if you want to add a header or content customization
+		return request;
+	}
+	
+	- (NSData*)soapEngine:(SOAPEngine*)soapEngine didBeforeParsingResponseData:(NSData*)data
+	{
+		// return nil if you want to stop the continuation
+		// and want to customize the parsing
+		return data;
 	}
 
 ```

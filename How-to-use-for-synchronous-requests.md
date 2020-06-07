@@ -1,7 +1,9 @@
+## Overview
+
+This framework includes the ability to manage a synchronized flow to make the code dependent on the function in which resides.
+
 ``` objective-c
 	#import <SOAPEngine64/SOAPEngine.h>
-	//#import <SOAPEngineOSX/SOAPEngine.h>
-	//#import <SOAPEngineTV/SOAPEngine.h>
 
     NSError *error = nil;
     SOAPEngine *soap = [[SOAPEngine alloc] init];

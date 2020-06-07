@@ -1,3 +1,7 @@
+## Overview
+
+We know that the framework is not very fast at decoding very long and complex SOAP messages, we are working to optimize it, in the meantime is possible to customize the parsing of the data received with this basic example:
+
 ``` swift
 import UIKit
 import SOAPEngine64

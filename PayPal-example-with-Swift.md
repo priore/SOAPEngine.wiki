@@ -1,3 +1,11 @@
+## Overview
+
+This framework includes an integration that allows the ability to manage PayPal API services.
+
+PayPal associates a series of API credentials with a specific PayPal account, it is possible to generate credentials from this [url](https://developer.paypal.com/docs/classic/api/apiCredentials/), finally it is necessary to convert these credentials into a p12 protected file to be included in the project, so that the framework can use it to request authorization to access to the PayPal API.
+
+## Sample
+
 ```swift
 
         let soap = SOAPEngine()
