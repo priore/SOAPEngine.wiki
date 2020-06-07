@@ -14,7 +14,7 @@ This framework includes the ability to manage the flow through the iOS delegates
 |didBeforeParsingResponseData|generated before parsing received data|NSData|
 |didBeforeParsingResponseString|generated before parsing received data|NSString|
 
-## Sample
+### Sample
 
 ``` objective-c
 	#import <SOAPEngine64/SOAPEngine.h>

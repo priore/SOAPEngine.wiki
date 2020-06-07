@@ -11,6 +11,9 @@ This wiki contains additional development information and links to projects and 
 
 * [Swift Integration](https://github.com/priore/SOAPEngine/wiki/Integrating-SOAPEngine-with-a-Swift-project)
 
+### Properties
+* [Properties list](https://github.com/priore/SOAPEngine/wiki/Properties)
+
 ### Programming
 
 * [Block's Programming](https://github.com/priore/SOAPEngine/wiki/How-to-use-with-Block's)

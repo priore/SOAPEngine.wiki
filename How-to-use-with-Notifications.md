@@ -2,7 +2,7 @@
 
 This framework includes the ability to manage the flow through the iOS notification center, to make the code independent of the controller.
 
-## Notification descriptions
+### Notification descriptions
 
 | Notification name | Description |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ This framework includes the ability to manage the flow through the iOS notificat
 |SOAPEngineDidReceiveDataSizeNotification|generated during data reception|
 |SOAPEngineDidSendDataSizeNotification|generated when sending data|
 
-## Notification keys
+### Notification keys
 
 | UserInfo Key name | Description | Value type |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ This framework includes the ability to manage the flow through the iOS notificat
 |SOAPEngineTotalDataSizeKey|send/receive total data size|NSNumber|
 
 
-## Sample _(short)_
+### Sample
 
 
 ``` objective-c

@@ -2,7 +2,7 @@
 
 This framework includes the ability to manage the flow through the blocks programming, to make the code dependent of the module where resides.
 
-## Block defines
+### Block defines
 
 |Define name|Description|Data types|
 |---|---|---|
@@ -14,7 +14,7 @@ This framework includes the ability to manage the flow through the blocks progra
 |SOAPEngineReceivedProgressBlock|generated during data reception|NSProgress|
 |SOAPEngineSendedProgressBlock|generated when sending data|NSProgress|
 
-## Sample _(short)_
+### Sample
 
 ``` objective-c
 	#import <SOAPEngine64/SOAPEngine.h>

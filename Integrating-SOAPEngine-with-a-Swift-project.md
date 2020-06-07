@@ -51,7 +51,7 @@ Now you can use your pods in Swift.
         }
 ```
 
-### References
+## References
 
 * [Swift and Objective-C in the Same Project](https://developer.apple.com/library/prerelease/ios/documentation/swift/conceptual/buildingcocoaapps/MixandMatch.html)
 * [The Swift Programming Language](https://developer.apple.com/library/prerelease/ios/documentation/swift/conceptual/swift_programming_language/index.html)
