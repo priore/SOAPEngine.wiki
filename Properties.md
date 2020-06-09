@@ -6,9 +6,9 @@ List and short descriptions of the properties available in the framework.
 
 |Name|Description|Type|
 |---|---|---|
-|actionAttributes|adds attributes on SOAP Action tag eg. `<soapAction attr="value">...</soapAction>`|NSDictionary|
-|actionNamespaceSlash|adds last path slash for action namespace eg. `xmlns="http://temp.org"` become `xmlns="http://temp.org/"`|BOOL|
-|actionQuotes|adds the quotes in the SOAPAction header eg.`SOAPAction: http://temp.org` become`SOAPAction: "http://temp.org"`|BOOL|
+|[actionAttributes](SoapAction-attributes)|adds attributes on SOAP Action tag eg. `<soapAction attr="value">...</soapAction>`|NSDictionary|
+|[actionNamespaceSlash](SoapAction-attributes)|adds last path slash for action namespace eg. `xmlns="http://temp.org"` become `xmlns="http://temp.org/"`|BOOL|
+|[actionQuotes](SoapAction-attributes)|adds the quotes in the SOAPAction header eg.`SOAPAction: http://temp.org` become`SOAPAction: "http://temp.org"`|BOOL|
 |apiKey|sets extended values for social logins|NSString|
 |authorizationMethod|sets the type of permission you want to use _(none, wss, basic or custom)_|[SOAPAuthorization]()|
 |[clientCertificateName](PayPal-example)|sets the name of the local certificate to be used for servers that require authorization using a client certificate _(p12)_|NSString|

@@ -60,7 +60,7 @@ this will generate an xml similar to this below:
 <text><value>ABCD</value></text>
 ```
 
-here is a more complex example:
+here is a more complex example with dictionary:
 
 ```objective-c
 NSArray *param3 = @[
@@ -79,6 +79,34 @@ NSArray *param3 = @[
     ];
 
 [soap setValue:param3 forKey:@"param3"];
+```
+
+or with a custom object:
+
+```objective-c
+@interface MySubData : NSObject {
+    NSString *name;
+    NSString *profession;
+};
+
+@end
+
+@interface MyData : NSObject {
+    NSString *description;
+    NSString *name;
+    NSArray<MySubData*> *subdata;
+};
+
+@end
+
+MyData *object = [[MyData alloc] init];
+    
+//
+// your code here...
+//
+    
+soap.defaultTagName = nil;
+[soap setValue: object forKey: @"param3"];
 ```
 
 this will generate an xml similar to this below:
