@@ -9,8 +9,8 @@ List and short descriptions of the properties available in the framework.
 |[actionAttributes](SoapAction-attributes)|adds attributes on SOAP Action tag eg. `<soapAction attr="value">...</soapAction>`|NSDictionary|
 |[actionNamespaceSlash](SoapAction-attributes)|adds last path slash for action namespace eg. `xmlns="http://temp.org"` become `xmlns="http://temp.org/"`|BOOL|
 |[actionQuotes](SoapAction-attributes)|adds the quotes in the SOAPAction header eg.`SOAPAction: http://temp.org` become`SOAPAction: "http://temp.org"`|BOOL|
-|apiKey|sets extended values for social logins|NSString|
-|authorizationMethod|sets the type of permission you want to use _(none, wss, basic or custom)_|[SOAPAuthorization]()|
+|[apiKey](Social-Authentication)|sets extended values for social logins|NSString|
+|[authorizationMethod](Authorization-Methods)|sets the type of permission you want to use _(none, digest, wss, basic, token or custom)_|[SOAPAuthorization]()|
 |[clientCertificateName](PayPal-example)|sets the name of the local certificate to be used for servers that require authorization using a client certificate _(p12)_|NSString|
 |clientCertificateMode|sets the mode for the local certificate to be used for servers that require authorization using a client certificate _(p12)_|[SOAPCertificate]()|
 |[clientCertificatePassword](PayPal-example)|sets the password of the local certificate to be used for servers that require authorization using a client certificate _(p12)_|NSString|
@@ -40,7 +40,7 @@ List and short descriptions of the properties available in the framework.
 |soapAction|return the current SOAP Action|NSString|
 |soapActionRequest|sets or returns SOAPAction value in the header of the request|NSString|
 |soapNamespace|the default SOAP namespace `<soap:Envelope...`|NSString|
-|socialName|sets extended values for social logins|NSString|
+|[socialName](Social-Authentication)|sets extended values for social logins|NSString|
 |statusCode|return the last [status code](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html) of connection |NSInteger|
 |token|sets extended values for social logins|NSString|
 |userAgent|sets a custom name for the User-Agent|NSString|

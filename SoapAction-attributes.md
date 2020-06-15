@@ -22,9 +22,9 @@ soap.actionAttributes = @{@"xmlns:tmp" : @"http://tempuri.org"};
 Header of request :
 
 ```
-Accept = "text/xml; charset=utf-8"
-Content-Type = "text/xml; charset=utf-8"
-SOAPAction = "http://my-site/GetData"
+Accept: "text/xml; charset=utf-8"
+Content-Type: "text/xml; charset=utf-8"
+SOAPAction: "http://my-site/GetData"
 ```
 
 XML :
