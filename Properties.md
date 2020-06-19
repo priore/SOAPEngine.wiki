@@ -10,7 +10,7 @@ List and short descriptions of the properties available in the framework.
 |[actionNamespaceSlash](SoapAction-attributes)|adds last path slash for action namespace eg. `xmlns="http://temp.org"` become `xmlns="http://temp.org/"`|BOOL|
 |[actionQuotes](SoapAction-attributes)|adds the quotes in the SOAPAction header eg.`SOAPAction: http://temp.org` become`SOAPAction: "http://temp.org"`|BOOL|
 |[apiKey](Social-Authentication)|sets extended values for social logins|NSString|
-|[authorizationMethod](Authorization-Methods)|sets the type of permission you want to use _(none, digest, wss, basic, token or custom)_|[SOAPAuthorization]()|
+|[authorizationMethod](Authorization-Methods)|sets the type of permission you want to use _(none, digest, wss, basic, token or custom)_|[SOAPAuthorization](Authorization-Methods)|
 |[clientCertificateName](PayPal-example)|sets the name of the local certificate to be used for servers that require authorization using a client certificate _(p12)_|NSString|
 |clientCertificateMode|sets the mode for the local certificate to be used for servers that require authorization using a client certificate _(p12)_|[SOAPCertificate]()|
 |[clientCertificatePassword](PayPal-example)|sets the password of the local certificate to be used for servers that require authorization using a client certificate _(p12)_|NSString|
@@ -33,7 +33,7 @@ List and short descriptions of the properties available in the framework.
 |replacePrefixObjectName|sets the value of replacing for the prefix of the user object|NSString|
 |requestTimeout|sets the time out for all requests|NSTimeInterval|
 |response|return the current response|NSURLResponse|
-|responseHeader|enables retrieval of the contents of the SOAP header in the server response, use this for non-standard Microsoft services, such as PHP or JAVA|BOOL|
+|responseHeader|allows total recovery of the SOAP message, from the envelope content. Is used for a non-standard Microsoft services, such as PHP or JAVA, and for this services types sometimes is not possible to get correctly the values, set this to true and will be able to retrieve the all SOAP message|BOOL|
 |retrievesAttributes|enables retrieval the attributes of the tags in the SOAP response|BOOL|
 |selfSigned|enables communication with servers that have self-signed certificates|BOOL|
 |[signature](PayPal-example)|set signature value for **PayPal** auth|NSString|

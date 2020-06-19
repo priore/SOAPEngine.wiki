@@ -2,9 +2,23 @@
 
 The `authorizationMethod` property allows to set the authentication in the header of the request or in the header of SOAP message.
 
+### Values
+
+|Name|Description|
+|---|---|
+|SOAP\_AUTH\_BASIC|[Basic Authentication](https://en.wikipedia.org/wiki/Basic_access_authentication) in the header of request.|
+|SOAP\_AUTH\_BASICAUTH|Basic Authentication in the header of SOAP message.|
+|SOAP\_AUTH\_DIGEST|Digest Authentication in the header of request.|
+|SOAP\_AUTH\_TOKEN|[JWT](https://jwt.io) Token Authentication like a social token.|
+|SOAP\_AUTH\_WSSECURITY|Web Services Security ([WS-Security, WSS]([@wikipedia](https://en.wikipedia.org/wiki/WS-Security))).|
+|SOAP\_AUTH\_WSSECURITY\_TEXT|Web Services Security (WS-Security, WSS) with text password.|
+|SOAP\_AUTH\_CUSTOM|Generic custom Authentication.|
+|[SOAP\_AUTH\_PAYPAL](PayPal-example)|[PayPal](https://www.paypal.com) Authentication.|
+|SOAP\_AUTH\_SOCIAL|Social Authentication (_no longer available_).|
+
 ### Samples
 
-##### Basic Authentication in the header of request ([@wikipedia](https://en.wikipedia.org/wiki/Basic_access_authentication)) :
+##### Basic Authentication in the header of request :
 
 
 ```objective-c
@@ -13,13 +27,6 @@ SOAPEngine *soap = [[SOAPEngine alloc] init];
 soap.authorizationMethod = SOAP_AUTH_BASIC;
 soap.username = @"my-username";
 soap.password = @"my-password";
-```
-
-result like below :
-
-
-```
-Authorization: Basic bXktdXNl....tcGFzc3dvcmQ=
 ```
 
 ##### Basic Authentication in the header of SOAP message :
@@ -31,18 +38,6 @@ soap.username = @"my-username";
 soap.password = @"my-password";
 ```
 
-result like below :
-
-
-```xml
-<soap:Header>
-	<auth:BasicAuth soap:mustUnderstand="1">
-		<Name>my-username</Name>
-		<Password>my-password</Password>
-	</auth:BasicAuth>
-</soap:Header>
-```
-
 ##### Digest Authentication in the header of request :
 
 ```objective-c
@@ -52,29 +47,14 @@ soap.password = @"my-password";
 soap.realm = @"my-realm";
 ```
 
-result like below :
-
-
-```
-Authorization: Basic bXktdXNl....tcGFzc3dvcmQ=
-```
-
 ##### Token Authentication :
-
 
 ```objective-c
 soap.authorizationMethod = SOAP_AUTH_TOKEN;
 soap.token = @"bXktdXNl....tcGFzc3dvcmQ=";
 ```
 
-result like below :
-
-
-```
-Authorization: Bearer bXktdXNl....tcGFzc3dvcmQ=
-```
-
-##### Web Services Security [WS-Security, WSS] ([@wikipedia](https://en.wikipedia.org/wiki/WS-Security)) :
+##### Web Services Security (WS-Security, WSS) :
 
 ```objective-c
 soap.authorizationMethod = SOAP_AUTH_WSSECURITY;
@@ -82,22 +62,7 @@ soap.username = @"my-username";
 soap.password = @"my-password";
 ```
 
-result like below :
-
-
-```xmls
-<soap:Header>
-	<wsse:Security>
-	<wsse:UsernameToken wsu:Id="Id-3D5B421468884DBBB9D19B992C2898DE">
-		<wsse:Username>my-username</wsse:Username>
-		<wsse:Password Type="#PasswordDigest">i4Fv94UsKt9AbU7kiKgNYVxrVVo=</wsse:Password>
-		<wsse:Nonce EncodingType="#Base64Binary">QjlEMTlCOTkyQzI4OThERQ==</wsse:Nonce>
-		<wsu:Created>2020-06-15T21:01:08.390Z</wsu:Created>
-	</wsse:UsernameToken></wsse:Security>
-</soap:Header>
-```
-
-##### Web Services Security [WS-Security, WSS] with text password ([@wikipedia](https://en.wikipedia.org/wiki/WS-Security)) :
+##### Web Services Security (WS-Security, WSS) with text password :
 
 
 ```objective-c
@@ -106,50 +71,18 @@ soap.username = @"my-username";
 soap.password = @"my-password";
 ```
 
-result like below :
-
-
-```xml
-<soap:Header>
-	<wsse:Security>
-		<wsse:UsernameToken wsu:Id="Id-E95BF39A839C4369971D053CD04EE65E">
-		<wsse:Username>my-username</wsse:Username>
-		<wsse:Password Type="#PasswordText">my-password</wsse:Password>
-		<wsse:Nonce EncodingType="#Base64Binary">OTcxRDA1M0NEMDRFRTY1RQ==</wsse:Nonce>
-		<wsu:Created>2020-06-15T21:04:50.306Z</wsu:Created>
-	</wsse:UsernameToken>
-</wsse:Security></soap:Header>
-```
-
 ##### Custom Authentication :
 
 ```objective-c
-    soap.authorizationMethod = SOAP_AUTH_CUSTOM;
-    soap.header = @{
-        @"username" : @{
-            @"value" : @"my-password",
-            @"attributes": @{ @"xmlns:": @"http://my-namespace" }
-        }, @"password" : @"my-password"
-    };
+// SOAP custom header with attributes
+soap.authorizationMethod = SOAP_AUTH_CUSTOM;
+soap.header = @{
+	@"username" : @{
+		@"value" : @"my-password",
+		@"attributes": @{ @"xmlns:": @"http://my-namespace" }
+	}, @"password" : @"my-password"
+};
 ```
-
-result like below :
-
-
-```xml
-<soap:Header>
-	<username xmlns:="http://my-namespace">my-password</username>
-	<password>my-password</password>
-</soap:Header>
-```
-
-##### PayPal Authentication :
-
-Please, look the [PayPal example](PayPal-example)
-
-##### Social Authentication :
-
-_no longer available_.
 
 
 
