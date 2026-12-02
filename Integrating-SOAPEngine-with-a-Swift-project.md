@@ -21,8 +21,6 @@ To expose Objective-C files to Swift you must use **Objective-C bridging header*
 
 To do so, you must create a new Objective-C header file, let’s call it `Example-Bridging-Header.h`, and add it to the project. Then, you need to set Objective-C Bridging Header for your target:
 
-![Xcode Bridging Header](http://michal.codes/images/post-xcode-bridge.png)
-
 and finally add import statement to the **bridge header**:
 
 ```#import <SOAPEngine64/SOAPEngine.h>```
@@ -55,4 +53,3 @@ Now you can use your pods in Swift.
 
 * [Swift and Objective-C in the Same Project](https://developer.apple.com/library/prerelease/ios/documentation/swift/conceptual/buildingcocoaapps/MixandMatch.html)
 * [The Swift Programming Language](https://developer.apple.com/library/prerelease/ios/documentation/swift/conceptual/swift_programming_language/index.html)
-* [Integrating Cocoapods with a Swift project](http://michal.codes/integrating-cocoapods-with-a-swift-project/)

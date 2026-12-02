@@ -2,7 +2,7 @@
 
 This framework includes an integration that allows the ability to manage PayPal API services.
 
-PayPal associates a series of API credentials with a specific PayPal account, it is possible to generate credentials from this [url](https://developer.paypal.com/docs/classic/api/apiCredentials/), finally it is necessary to convert these credentials into a p12 protected file to be included in the project, so that the framework can use it to request authorization to access to the PayPal API.
+PayPal associates a series of API credentials with a specific PayPal account, it is possible to generate credentials from the PayPal developer site, finally it is necessary to convert these credentials into a p12 protected file to be included in the project, so that the framework can use it to request authorization to access to the PayPal API.
 
 ### Sample
 
@@ -11,7 +11,7 @@ PayPal associates a series of API credentials with a specific PayPal account, it
         let soap = SOAPEngine()
         //
         // PAYPAL associates a set of API credentials with a specific PayPal account
-        // you can generate credentials from this https://developer.paypal.com/docs/classic/api/apiCredentials/
+        // you can generate credentials from the PayPal developer site
         // and convert to a p12 use : openssl pkcs12 -export -in cert_key_pem.txt -inkey cert_key_pem.txt -out paypal_cert.p12
         // other conversion instructions: https://www.sslshopper.com/ssl-converter.html
         //
