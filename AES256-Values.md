@@ -1,6 +1,10 @@
 `encryptionPassword` encrypts **each parameter value** with AES-256 and decrypts the values of the reply. Both sides must use the same password and format. It does **not** replace HTTPS.
 
-> **Order matters.** Set `encryptionPassword` **before** every `setParam`. If a value was added before the password, **the request is not sent** and `didFailed` receives *"Set the encryptionPassword before the parameters: the request was not sent!"* Set `encryptionMode` before the parameters too. If the password or the mode **change** after a value was added, the request is not sent either: *"The encryption changed after the parameters were added: the request was not sent!"*
+> **Order matters.** Set `encryptionPassword` **before** every `setParam`.
+>
+> - If a value was added before the password, **the request is not sent** and `didFailed` receives *"Set the encryptionPassword before the parameters: the request was not sent!"*
+> - Set `encryptionMode` before the parameters too.
+> - If the password or the mode **change** after a value was added, the request is not sent either: *"The encryption changed after the parameters were added: the request was not sent!"*
 
 ## Example
 
@@ -16,7 +20,8 @@ func sendEncryptedValue(password: String) {
 }
 ```
 
-This also stops a request when the only thing added before the password is one that is never encrypted, such as an attachment: add everything after the password. Code written for 1.x, which sets `encryptionType` to AES256 without a password, is not sent either.
+- This also stops a request when the only thing added before the password is one that is never encrypted, such as an attachment: add everything after the password.
+- Code written for 1.x, which sets `encryptionType` to AES256 without a password, is not sent either.
 
 ## The format, for the server side
 
@@ -46,7 +51,16 @@ func useCBC(password: String) {
 
 ## Not encrypted
 
-Attributes, a SOAP header or parameters that **you give as ready XML text** (the values of a header dictionary are encrypted), and MTOM attachments. With a password set, **every value of the reply is decrypted**: a value that cannot be decrypted comes back empty. A boolean is encrypted as `1` or `0`.
+These are not encrypted:
+
+- Attributes.
+- A SOAP header or parameters that **you give as ready XML text** (the values of a header dictionary are encrypted).
+- MTOM attachments.
+
+With a password set, **every value of the reply is decrypted**:
+
+- A value that cannot be decrypted comes back empty.
+- A boolean is encrypted as `1` or `0`.
 
 ---
 

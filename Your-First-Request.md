@@ -49,7 +49,11 @@ Call it with `Greeter().greet("Anna")`.
 3. **Closures.** Set them **before** `requestURL`: a request keeps the closures that exist when it starts.
 4. **Request.** `requestURL` returns at once. The reply arrives later, in one of the two closures.
 
-The closures run on a **background thread**: use `DispatchQueue.main.async` before you change the user interface. `@Sendable` tells Swift exactly this. Keep it: new Xcode projects may treat all your code as main thread code (*main actor*), and without it Swift 6 reports a data race while the app runs.
+The closures run on a **background thread**:
+
+- Use `DispatchQueue.main.async` before you change the user interface.
+- `@Sendable` tells Swift exactly this.
+- Keep it: new Xcode projects may treat all your code as main thread code (*main actor*), and without it Swift 6 reports a data race while the app runs.
 
 ## The reply
 
@@ -65,7 +69,9 @@ When the service returns an **object**, for example a book, you get its fields d
 ["Title": "First", "Pages": "100"]
 ```
 
-All values read this way are text. Print `result` once to see the shape of the reply of your service. A list with one item arrives as a dictionary, not as an array.
+- All values read this way are text.
+- Print `result` once to see the shape of the reply of your service.
+- A list with one item arrives as a dictionary, not as an array.
 
 ## Common errors
 

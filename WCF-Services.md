@@ -2,7 +2,13 @@
 
 ## Which bindings work
 
-A **binding** is how a WCF service communicates. Checked with the library: `basicHttpBinding` style services (SOAP 1.1), MTOM with SOAP 1.1 and 1.2, WS-Security user name with the password in clear over a transport binding, NTLM, and message signature and encryption in the format of [XML signature and encryption](XML-Signature-and-Encryption).
+A **binding** is how a WCF service communicates. Checked with the library:
+
+- `basicHttpBinding` style services (SOAP 1.1)
+- MTOM with SOAP 1.1 and 1.2
+- WS-Security user name with the password in clear over a transport binding
+- NTLM
+- message signature and encryption in the format of [XML signature and encryption](XML-Signature-and-Encryption)
 
 Other bindings, such as `wsHttpBinding` with its default message security, or `netTcpBinding`, are not supported.
 
@@ -35,7 +41,12 @@ If the SOAPAction has no contract name (`http://tempuri.org/GetBook`), keep `ver
 
 ## Parameter order
 
-WCF can ignore a value that arrives in the wrong order. Add parameters in the order of the WSDL. For objects, WCF data contracts usually expect alphabetical order unless the service says otherwise: a [struct](Sending-Custom-Objects) sends its properties in the order of declaration, a dictionary in ascending character order (capital letters before lowercase).
+WCF can ignore a value that arrives in the wrong order. Add parameters in the order of the WSDL.
+
+For objects, WCF data contracts usually expect alphabetical order unless the service says otherwise:
+
+- a [struct](Sending-Custom-Objects) sends its properties in the order of declaration
+- a dictionary sends them in ascending character order (capital letters before lowercase)
 
 ## Errors
 

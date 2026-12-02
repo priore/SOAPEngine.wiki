@@ -2,7 +2,10 @@ An image travels as the bytes of an image file, written as Base64 text.
 
 ## Pass the image object
 
-When you pass a `UIImage` (or a `UIImageView`) or, on the Mac, an `NSImage`, the library sends it as a **PNG** file. (Version 1.x sent the raw pixels, which a server cannot open.) An image that cannot be converted, for example an empty one, stops the request with an error.
+When you pass a `UIImage` (or a `UIImageView`) or, on the Mac, an `NSImage`, the library sends it as a **PNG** file.
+
+- Version 1.x sent the raw pixels, which a server cannot open.
+- An image that cannot be converted, for example an empty one, stops the request with an error.
 
 ## Choose the format yourself (UIKit platforms)
 

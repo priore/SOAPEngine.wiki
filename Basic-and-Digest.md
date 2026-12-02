@@ -25,7 +25,8 @@ func callProtected(username: String, password: String) {
 
 ## When the login is wrong
 
-If the server asks and refuses the login that you gave, `didFailed` receives status **135**, *"Could not authenticate you!"*. If no login was given to the server (no user name, or a question that the library does not answer), you receive its **401**.
+- If the server asks and refuses the login that you gave, `didFailed` receives status **135**, *"Could not authenticate you!"*.
+- If no login was given to the server (no user name, or a question that the library does not answer), you receive its **401**.
 
 ## Where the password goes
 
@@ -50,9 +51,8 @@ func prepareBasic() {
 }
 ```
 
-`.basic` writes the header whatever the address: use it only with `https`.
-
-`.basicAuth` is different: it writes the login **inside the SOAP header**, for old services that ask for it.
+- `.basic` writes the header whatever the address: use it only with `https`.
+- `.basicAuth` is different: it writes the login **inside the SOAP header**, for old services that ask for it.
 
 ## Digest at once
 
@@ -72,7 +72,15 @@ func prepareDigest() {
 }
 ```
 
-Without them the first request is refused, and the question of the server is then answered. A `nonce` that you set is sent with every request, and, with `.digest_RCF2617` and a `qop`, `count` goes up with each one; another `nonce` restarts it from 1. The header is written again after the before-sending hooks, so it matches a method, address or body that they change; a header that a hook replaces or removes stays as it is. With `qop` `auth-int` and a body that a hook gives as a stream, no header is sent: the question of the server is answered instead. A delegate or hook sees the header written before its own changes.
+Without them the first request is refused, and the question of the server is then answered.
+
+- A `nonce` that you set is sent with every request.
+  - With `.digest_RCF2617` and a `qop`, `count` goes up with each one.
+  - Another `nonce` restarts it from 1.
+- The header is written again after the before-sending hooks, so it matches a method, address or body that they change.
+  - A header that a hook replaces or removes stays as it is.
+- With `qop` `auth-int` and a body that a hook gives as a stream, no header is sent: the question of the server is answered instead.
+- A delegate or hook sees the header written before its own changes.
 
 ## Checked with
 

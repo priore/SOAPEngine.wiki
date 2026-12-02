@@ -28,8 +28,13 @@ func downloadWithProgress() {
 ```
 
 - The total is known only when the server sends the `Content-Length` header.
-- `didReceiveDataSize` gives two numbers: received so far, and the total expected (`-1` if unknown; the [notification](Using-Notifications) gives 0 instead).
-- `didSendDataSize` gives two numbers too: sent so far, and the total to send. `didSendedProgress` gives the same as a `Progress`.
+- `didReceiveDataSize` gives two numbers:
+  - received so far
+  - the total expected (`-1` if unknown; the [notification](Using-Notifications) gives 0 instead)
+- `didSendDataSize` gives two numbers too:
+  - sent so far
+  - the total to send
+  - `didSendedProgress` gives the same as a `Progress`
 - With `soap.cancel()` inside a progress closure you can stop a reply that is too large. See also [limits](Limits-for-Untrusted-Services).
 
 ## Timeout
@@ -43,9 +48,12 @@ func prepareTimeout() {
 }
 ```
 
-It is the time without any data after which the system gives up, not the longest duration of the whole request. When it expires, `didFailed` receives an error with code `NSURLErrorTimedOut` (its status is -1 if no reply had started, otherwise the HTTP status): see [Errors](Handling-Errors).
-
-The library does not retry a request that timed out. The server may have received it: repeat it only if the operation is safe to run twice.
+- It is the time without any data after which the system gives up, not the longest duration of the whole request.
+- When it expires, `didFailed` receives an error with code `NSURLErrorTimedOut`:
+  - its status is -1 if no reply had started, otherwise the HTTP status
+  - see [Errors](Handling-Errors)
+- The library does not retry a request that timed out.
+- The server may have received it: repeat it only if the operation is safe to run twice.
 
 ---
 

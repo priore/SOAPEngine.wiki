@@ -1,4 +1,7 @@
-The events of a call can be followed with a closure, a method of the delegate or a notification (the two `Progress` events have no notification). Network and reply events run on the queues of the library, not on the main one. `didBeforeSendingURLRequest`, and a failure found before sending, run on the thread that calls `requestURL`, which can be the main one: see [Threads and updating the UI](Threads-and-the-Main-Queue).
+The events of a call can be followed with a closure, a method of the delegate or a notification (the two `Progress` events have no notification).
+
+- Network and reply events run on the queues of the library, not on the main one.
+- `didBeforeSendingURLRequest`, and a failure found before sending, run on the thread that calls `requestURL`, which can be the main one: see [Threads and updating the UI](Threads-and-the-Main-Queue).
 
 ## Closures
 

@@ -32,7 +32,15 @@ func callAndHandleErrors() {
 
 ## SOAP faults
 
-A **fault** is the error message written by the service itself. It usually comes with HTTP status 500. `didFailed` receives that status, and `error.localizedDescription` is the message of the service, for example *"The name is required."* The code of the fault, as the service writes it, is in `userInfo` under `SOAPEngine.faultCodeKey`. For a SOAP 1.2 fault with subcodes, `SOAPEngine.faultSubcodesKey` gives them as an array of texts, the outermost first. The message, the code and each subcode are cut to at most 1000 Unicode scalars, because anyone may have written the reply. A fault with an empty text has the message *"SOAP fault without a message!"*. For [signed requests](XML-Signature-and-Encryption), the text of an error that cannot be verified is kept apart: see that page.
+A **fault** is the error message written by the service itself.
+
+- It usually comes with HTTP status 500.
+- `didFailed` receives that status, and `error.localizedDescription` is the message of the service, for example *"The name is required."*
+- The code of the fault, as the service writes it, is in `userInfo` under `SOAPEngine.faultCodeKey`.
+- For a SOAP 1.2 fault with subcodes, `SOAPEngine.faultSubcodesKey` gives them as an array of texts, the outermost first.
+- The message, the code and each subcode are cut to at most 1000 Unicode scalars, because anyone may have written the reply.
+- A fault with an empty text has the message *"SOAP fault without a message!"*.
+- For [signed requests](XML-Signature-and-Encryption), the text of an error that cannot be verified is kept apart: see that page.
 
 ## What you can receive
 
@@ -68,11 +76,9 @@ A **fault** is the error message written by the service itself. It usually comes
 
 \* For a fault, the code is the `faultcode` (SOAP 1.2: `Code`) when this is a number.
 
-For a timeout or a lost connection, `status` is -1 only when no reply had started: after the HTTP headers it is the HTTP status. Test the **error code**.
-
-Different problems have code -1017: tell them apart by the message.
-
-**So:** use `status` for HTTP and login errors (135, 401, 404, 500), and the **error code** for network errors.
+- For a timeout or a lost connection, `status` is -1 only when no reply had started: after the HTTP headers it is the HTTP status. Test the **error code**.
+- Different problems have code -1017: tell them apart by the message.
+- **So:** use `status` for HTTP and login errors (135, 401, 404, 500), and the **error code** for network errors.
 
 ## Synchronous requests
 
@@ -80,7 +86,8 @@ Different problems have code -1017: tell them apart by the message.
 
 ## Replies that look successful
 
-A successful HTTP reply that is not a SOAP message is an error. An empty successful reply is a success with no result.
+- A successful HTTP reply that is not a SOAP message is an error.
+- An empty successful reply is a success with no result.
 
 ---
 

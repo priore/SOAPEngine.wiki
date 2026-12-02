@@ -53,7 +53,8 @@ Some services return one text that is itself a JSON document, or an XML document
 ["name": "Anna", "roles": ["admin"]]
 ```
 
-A JSON list arrives under the key `array`. A text that only looks like JSON stays a text.
+- A JSON list arrives under the key `array`.
+- A text that only looks like JSON stays a text.
 
 To keep the original text instead, point `xPath` to the result element:
 

@@ -1,4 +1,8 @@
-How to send a request. The address is a `String` or a `URL`. `soapAction` is required. A text (`String`) address ending with `?wsdl`, with the name of an operation as `soapAction`, reads the WSDL first.
+How to send a request.
+
+- The address is a `String` or a `URL`.
+- `soapAction` is required.
+- A text (`String`) address ending with `?wsdl`, with the name of an operation as `soapAction`, reads the WSDL first.
 
 ## Functions
 

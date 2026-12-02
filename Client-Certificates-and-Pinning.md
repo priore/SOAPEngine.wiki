@@ -17,7 +17,12 @@ func useClientCertificate(path: String, password: String) {
 
 The other certificates of the chain of the `.p12` (the intermediate ones, and the root when the chain holds it) are sent with your certificate: include the intermediate ones when the server knows only the root authority.
 
-**Be careful:** passwords are given only to the server of your request, but this certificate is given to **any server that asks for a client certificate**, including another host reached through a redirect. With `selfSigned = true` and no pin, that can be anyone. A `.default` certificate without password uses `authorization.password`. Before macOS 15 (iOS 18, tvOS 18, watchOS 11), reading a `.p12` on macOS may add its private key and certificates to the keychain of the user.
+**Be careful:**
+
+- Passwords are given only to the server of your request, but this certificate is given to **any server that asks for a client certificate**, including another host reached through a redirect.
+- With `selfSigned = true` and no pin, that can be anyone.
+- A `.default` certificate without password uses `authorization.password`.
+- Before macOS 15 (iOS 18, tvOS 18, watchOS 11), reading a `.p12` on macOS may add its private key and certificates to the keychain of the user.
 
 > A `.p12` file shipped inside an app can be extracted by anyone who has the app, and its password found in the code. Deliver each user's certificate in a protected way, not in the app bundle.
 
@@ -37,7 +42,8 @@ func pinServer() {
 }
 ```
 
-Give the name of the file directly, as above. Do not skip the certificate when the file is not found: without a pin the protection is gone.
+- Give the name of the file directly, as above.
+- Do not skip the certificate when the file is not found: without a pin the protection is gone.
 
 To convert a PEM certificate to DER:
 
@@ -51,7 +57,9 @@ openssl x509 -in server.pem -outform der -out server.cer
 - Only the first `.pinning` certificate counts.
 - When the server renews its certificate, your app needs the new file: plan an update **before** it expires.
 - Pinning does nothing for an `http` address.
-- If you add a `.pinning` certificate whose file cannot be read, the connection is **refused**, also with `selfSigned = true`. A file in PEM format does not match, so it is refused too. But if your code never adds the `.pinning` certificate and sets `selfSigned = true`, **any server is accepted**: set the two together.
+- If you add a `.pinning` certificate whose file cannot be read, the connection is **refused**, also with `selfSigned = true`.
+  - A file in PEM format does not match, so it is refused too.
+  - But if your code never adds the `.pinning` certificate and sets `selfSigned = true`, **any server is accepted**: set the two together.
 
 `fileName` can be the name of a file of the main bundle or a full path.
 

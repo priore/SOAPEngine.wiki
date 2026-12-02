@@ -33,7 +33,9 @@ func loadShelf() {
 }
 ```
 
-The type you write in the closure (`Shelf?`) is the one you receive. `nonisolated` lets the library decode the model on its background thread, also in projects with *main actor by default*; if an older compiler rejects it, remove it.
+- The type you write in the closure (`Shelf?`) is the one you receive.
+- `nonisolated` lets the library decode the model on its background thread, also in projects with *main actor by default*.
+  - If an older compiler rejects it, remove it.
 
 ## Three traps
 
@@ -83,7 +85,8 @@ nonisolated struct Account: Decodable, Sendable {
 
 ## When decoding fails
 
-`didFailed` is called, and `didComplete` is not. The decoder sees the same structure as the dictionary: print it first, see [Reading the response](Reading-the-Response).
+- `didFailed` is called, and `didComplete` is not.
+- The decoder sees the same structure as the dictionary: print it first, see [Reading the response](Reading-the-Response).
 
 ---
 

@@ -27,7 +27,9 @@ func callASMX() {
 
 ## Find the details
 
-Open the address of the service in a browser: an ASMX service often shows a page with its operations. Click one to see a sample request, with the exact namespace, SOAPAction and parameter names. The [WSDL](Reading-a-WSDL) is at `…/service.asmx?wsdl`.
+- Open the address of the service in a browser: an ASMX service often shows a page with its operations.
+- Click one to see a sample request, with the exact namespace, SOAPAction and parameter names.
+- The [WSDL](Reading-a-WSDL) is at `…/service.asmx?wsdl`.
 
 ## Common problems
 

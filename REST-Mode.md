@@ -22,7 +22,10 @@ func search() {
 }
 ```
 
-This sends `GET https://example.com/api/books?author=A%20B&page=1`. Only the first level is used. Without a root element the request fails with *"Attention, no parameters inside a root element!"*.
+This sends `GET https://example.com/api/books?author=A%20B&page=1`.
+
+- Only the first level is used.
+- Without a root element the request fails with *"Attention, no parameters inside a root element!"*.
 
 ## POST, PUT, DELETE
 

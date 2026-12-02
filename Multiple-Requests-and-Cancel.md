@@ -31,7 +31,16 @@ A request keeps a copy of the settings, parameters, closures and delegate that t
 - Prepare each request completely, then call `requestURL`.
 - Do not change the engine on one thread while another thread starts a request.
 - Objects that you put in `header` or `envelope` are not copied: do not change them while a request runs.
-- `statusCode`, `response`, `mimeParts` and `stringValue()` show the **latest request that ended**; `soapAction`, `methodName`, `currentRequestURL` the latest one prepared. With several requests, use what the callbacks give you.
+- These show the **latest request that ended**:
+  - `statusCode`
+  - `response`
+  - `mimeParts`
+  - `stringValue()`
+- These show the latest request prepared:
+  - `soapAction`
+  - `methodName`
+  - `currentRequestURL`
+- With several requests, use what the callbacks give you.
 
 ## Cancel
 

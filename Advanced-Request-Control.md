@@ -39,7 +39,10 @@ Returning `false` for status 500 also hides the message of a SOAP fault.
 
 ## The raw reply
 
-`didBeforeParsingResponseData` receives the bytes of the reply and returns the bytes to read. You can log them or repair them. If it returns `nil`, nothing is read and `didComplete` receives `nil`.
+`didBeforeParsingResponseData` receives the bytes of the reply and returns the bytes to read.
+
+- You can log them or repair them.
+- If it returns `nil`, nothing is read and `didComplete` receives `nil`.
 
 ```swift
 import Foundation

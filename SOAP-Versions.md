@@ -31,9 +31,10 @@ In the [WSDL](Reading-a-WSDL), the namespace `http://schemas.xmlsoap.org/wsdl/so
 | Envelope namespace | `http://schemas.xmlsoap.org/soap/envelope/` | `http://www.w3.org/2003/05/soap-envelope` |
 | Action | `SOAPAction` header | inside `Content-Type`: `text/xml; charset=utf-8; action="…"` |
 
-The library sends SOAP 1.2 with the content type `text/xml`. A server that insists on `application/soap+xml` refuses it: change the header with [`didBeforeSendingURLRequest`](Advanced-Request-Control). SOAP 1.2 with MTOM was checked against WCF.
-
-XML signature was checked with SOAP 1.1 only.
+- The library sends SOAP 1.2 with the content type `text/xml`.
+- A server that insists on `application/soap+xml` refuses it: change the header with [`didBeforeSendingURLRequest`](Advanced-Request-Control).
+- SOAP 1.2 with MTOM was checked against WCF.
+- XML signature was checked with SOAP 1.1 only.
 
 ---
 

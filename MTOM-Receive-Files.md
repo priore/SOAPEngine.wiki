@@ -47,7 +47,9 @@ func receiveWithMTOM(into folder: URL) {
 
 ## Which file is which?
 
-The XML says where each file belongs: an `Include` element points to a part. The library replaces each `Include`, at any depth, with the **description** of its part. With two fields, `Photo` and `Manual`, the result looks like this (shortened):
+The XML says where each file belongs: an `Include` element points to a part.
+
+The library replaces each `Include`, at any depth, with the **description** of its part. With two fields, `Photo` and `Manual`, the result looks like this (shortened):
 
 ```text
 ["Photo":  ["Include": ["value": ["id": "<photo1>",  "type": "image/png",       "encoding": "binary", …], "attributes": [:]], "attributes": [:]],
@@ -68,9 +70,8 @@ nonisolated func attachment(of field: Any?, in parts: [SOAPEngine.MIME]) -> SOAP
 }
 ```
 
-In `didComplete`, take the parts from `didMimeParts`, or from `soap.mimeParts` if only one request is running.
-
-If no part has the `Content-ID` of an `Include`, that `Include` stays as the server wrote it, with its `href`, and the function gives `nil`.
+- In `didComplete`, take the parts from `didMimeParts`, or from `soap.mimeParts` if only one request is running.
+- If no part has the `Content-ID` of an `Include`, that `Include` stays as the server wrote it, with its `href`, and the function gives `nil`.
 
 ## When the result is the file itself
 

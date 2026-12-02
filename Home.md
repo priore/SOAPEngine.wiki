@@ -40,7 +40,8 @@ Curious about the features? [What can you do](What-Can-You-Do) is a short tour.
 3. [Your First Request](Your-First-Request): send a request and read the reply, step by step.
 4. [Reading a WSDL](Reading-a-WSDL): find the three values that every request needs.
 
-Writing Objective-C? See [Using SOAPEngine from Objective-C](Using-SOAPEngine-from-Objective-C). Using SwiftUI or `await`? See [Using SOAPEngine with SwiftUI and Async Await](Using-SOAPEngine-with-SwiftUI-and-Async-Await).
+- Writing Objective-C? See [Using SOAPEngine from Objective-C](Using-SOAPEngine-from-Objective-C).
+- Using SwiftUI or `await`? See [Using SOAPEngine with SwiftUI and Async Await](Using-SOAPEngine-with-SwiftUI-and-Async-Await).
 
 ## Requirements
 

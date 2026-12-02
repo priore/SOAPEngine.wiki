@@ -21,14 +21,18 @@ What has not been tried, and what does not work as you might expect, in `2.0.0-b
 - No size limit on replies unless you set [`maximumReplySize`](Limits-for-Untrusted-Services). The whole reply is held in memory.
 - Many namespace declarations on nested elements can make reading slow.
 - A signed reply is not tied to its request without [signature confirmation](Signature-Confirmation).
-- Neither AES values (ECB or CBC) nor the AES-CBC of XML encryption detect changes. In XML encryption data is decrypted before the signature is checked: do not repeat automatically a request whose reply cannot be verified.
+- Neither AES values (ECB or CBC) nor the AES-CBC of XML encryption detect changes.
+- In XML encryption data is decrypted before the signature is checked: do not repeat automatically a request whose reply cannot be verified.
 - AES values use ECB by default.
 - Signed replies with very large texts, around 10 MB or more, are refused (the exact threshold has not been measured).
 - With signature, only Body and time stamp are signed.
 
 ## One engine, several requests
 
-Getters show the latest request, not necessarily the one of the current callback. Engine settings are not protected against changes from several threads. `cancel` does not stop an event already being delivered. See [Several requests](Multiple-Requests-and-Cancel).
+- Getters show the latest request, not necessarily the one of the current callback.
+- Engine settings are not protected against changes from several threads.
+- `cancel` does not stop an event already being delivered.
+- See [Several requests](Multiple-Requests-and-Cancel).
 
 ---
 

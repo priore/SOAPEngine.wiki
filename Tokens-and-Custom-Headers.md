@@ -23,7 +23,12 @@ func callWithToken(_ token: String) {
 }
 ```
 
-This adds the HTTP header `Authorization: Bearer <token>` to **every request, whatever the address**: use only `https`, because over `http` anyone on the network can read the token and use it. When a redirect that drops the body (301, 302 or 303 after a POST) goes to another host, port or scheme (not from `http` to `https` on the same host), only the headers `Accept`, `Accept-Encoding`, `Accept-Language`, `User-Agent` and `MIME-Version` go with it: the token stays behind.
+This adds the HTTP header `Authorization: Bearer <token>` to **every request, whatever the address**.
+
+- Use only `https`: over `http` anyone on the network can read the token and use it.
+- A redirect that drops the body (301, 302 or 303 after a POST) may go to another host, port or scheme (not from `http` to `https` on the same host).
+  - In that case only the headers `Accept`, `Accept-Encoding`, `Accept-Language`, `User-Agent` and `MIME-Version` go with it.
+  - The token stays behind.
 
 The library does not obtain or renew tokens: get them with your login service. See the recipe [Log in, then call with a token](Recipe-Login-then-Call-with-a-Token).
 
@@ -48,7 +53,11 @@ func callWithAPIKey(_ key: String) {
 }
 ```
 
-The header is added by your code to every address that you call: use it only for the addresses that should receive it. When a redirect that drops the body (301, 302 or 303 after a POST) goes to another host, port or scheme (not from `http` to `https` on the same host), only the headers `Accept`, `Accept-Encoding`, `Accept-Language`, `User-Agent` and `MIME-Version` go with it: your headers and cookies stay behind.
+The header is added by your code to every address that you call: use it only for the addresses that should receive it.
+
+- A redirect that drops the body (301, 302 or 303 after a POST) may go to another host, port or scheme (not from `http` to `https` on the same host).
+  - In that case only the headers `Accept`, `Accept-Encoding`, `Accept-Language`, `User-Agent` and `MIME-Version` go with it.
+  - Your headers and cookies stay behind.
 
 ## A header inside the SOAP message
 

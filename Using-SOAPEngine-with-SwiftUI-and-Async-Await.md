@@ -161,7 +161,9 @@ Closures and delegate still arrive on a background thread.
 
 ## Parameters
 
-`setParam` and the call stay together when they run on the same actor with no `await` between them. As with the other methods, do not change one engine on one thread while another starts a call: use one engine for each screen or task, not `SOAPEngine.share`.
+- `setParam` and the call stay together when they run on the same actor with no `await` between them.
+- As with the other methods, do not change one engine on one thread while another starts a call.
+- Use one engine for each screen or task, not `SOAPEngine.share`.
 
 ## Use it in SwiftUI
 

@@ -25,7 +25,11 @@ func attachLogging(to soap: SOAPEngine) {
 }
 ```
 
-Call it before `requestURL`. There is one closure per event: these two **replace** any closure that you set for the same events, and a later one replaces them. If your app already changes the request or the reply there, add the `print` lines to your closure instead.
+- Call it before `requestURL`.
+- There is one closure per event.
+  - These two **replace** any closure that you set for the same events.
+  - A later closure replaces them.
+- If your app already changes the request or the reply there, add the `print` lines to your closure instead.
 
 ## Compare with a working request
 
@@ -41,7 +45,8 @@ Tools such as **SoapUI** or **Postman** can build a request from the WSDL. When 
 
 Remove passwords, tokens, personal data and real addresses.
 
-Headers that the system adds, and the answers to login questions, are not shown by these hooks. For signed requests, the received data are not yet verified.
+- Headers that the system adds, and the answers to login questions, are not shown by these hooks.
+- For signed requests, the received data are not yet verified.
 
 ---
 

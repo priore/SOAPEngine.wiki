@@ -7,7 +7,9 @@ A **self-signed** certificate is one that no known authority vouches for, typica
 The safe solution, in order of preference:
 
 1. give the server a certificate from a recognised authority;
-2. [pin the certificate](Client-Certificates-and-Pinning) of the server, with `selfSigned = true`. Add the pin and set `selfSigned` in the same place: `selfSigned` without a pin accepts any server.
+2. [pin the certificate](Client-Certificates-and-Pinning) of the server, with `selfSigned = true`.
+   - Add the pin and set `selfSigned` in the same place.
+   - `selfSigned` without a pin accepts any server.
 
 ## For tests only
 
@@ -26,7 +28,9 @@ func prepareForTestServer() {
 
 ## Plain HTTP
 
-Apple's *App Transport Security* blocks `http://` addresses in apps. You can add exceptions in the `Info.plist` of your app (see Apple's documentation of `NSAppTransportSecurity`), but the data then travels readable and can be changed on the way.
+- Apple's *App Transport Security* blocks `http://` addresses in apps.
+- You can add exceptions in the `Info.plist` of your app (see Apple's documentation of `NSAppTransportSecurity`).
+  - The data then travels readable and can be changed on the way.
 
 ---
 

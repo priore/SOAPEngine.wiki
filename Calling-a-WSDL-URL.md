@@ -30,7 +30,8 @@ func callByOperationName() {
 
 ## Cost
 
-Every call downloads and reads the WSDL first: two requests instead of one, and a WSDL can be large. For an app, read the values once ([Reading a WSDL](Reading-a-WSDL)) and write them in your code.
+- Every call downloads and reads the WSDL first: two requests instead of one, and a WSDL can be large.
+- For an app, read the values once ([Reading a WSDL](Reading-a-WSDL)) and write them in your code.
 
 ## Limits
 

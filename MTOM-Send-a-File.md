@@ -29,9 +29,8 @@ func sendWithMTOM(file: URL) throws {
 }
 ```
 
-The name in `forKey` is the name of the parameter that holds the file, as the WSDL shows it.
-
-You can add ordinary parameters in the same request.
+- The name in `forKey` is the name of the parameter that holds the file, as the WSDL shows it.
+- You can add ordinary parameters in the same request.
 
 ## The reply
 

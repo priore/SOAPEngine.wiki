@@ -23,7 +23,12 @@ func prepareProduct() {
 
 ## Read replies the way you like
 
-As a [dictionary](Reading-the-Response), as [your own `Decodable` types](Decoding-into-Swift-Types), as [JSON or data](Getting-JSON-or-Data), or only the part chosen with [XPath](Selecting-Data-with-XPath). JSON or XML hidden inside a text result is read for you. [Faults and errors](Handling-Errors) arrive with the message of the server.
+- As a [dictionary](Reading-the-Response).
+- As [your own `Decodable` types](Decoding-into-Swift-Types).
+- As [JSON or data](Getting-JSON-or-Data).
+- Only the part chosen with [XPath](Selecting-Data-with-XPath).
+- JSON or XML hidden inside a text result is read for you.
+- [Faults and errors](Handling-Errors) arrive with the message of the server.
 
 ## Files
 

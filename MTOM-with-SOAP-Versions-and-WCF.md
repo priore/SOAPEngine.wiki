@@ -31,7 +31,8 @@ With SOAP 1.2 and MTOM the library adds the `wsa:Action` and `wsa:To` headers of
 
 ## `version_wcf_1_1` or `version_1_1`?
 
-`enableMTOM` does not change the namespace of the operation. Look at the SOAPAction in the WSDL:
+- `enableMTOM` does not change the namespace of the operation.
+- Look at the SOAPAction in the WSDL:
 
 | SOAPAction | Namespace | Version |
 |------------|-----------|---------|

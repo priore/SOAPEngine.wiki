@@ -34,9 +34,10 @@ func sendTwoFiles(photo: Data, manual: Data) {
 
 ## Content types
 
-`SOAPEngine.MIME(data:)` guesses the type from the signature at the start of the data (PNG, JPEG, PDF, ZIP and other common formats). A content that matches none gets `application/octet-stream`. A guess is not a check of the content: a text that begins with `BM` is taken for an image.
-
-**Set `type` yourself** whenever the service cares about it.
+- `SOAPEngine.MIME(data:)` guesses the type from the signature at the start of the data (PNG, JPEG, PDF, ZIP and other common formats).
+- A content that matches none gets `application/octet-stream`.
+- A guess is not a check of the content: a text that begins with `BM` is taken for an image.
+- **Set `type` yourself** whenever the service cares about it.
 
 ## Properties you can set
 
@@ -47,7 +48,8 @@ func sendTwoFiles(photo: Data, manual: Data) {
 | `encoding` | `binary` | leave it |
 | `id` | a unique text | leave it |
 
-Use a plain file name in `disposition`: these headers are written exactly as you give them, so never put in them text that you do not control.
+- Use a plain file name in `disposition`.
+- These headers are written exactly as you give them, so never put in them text that you do not control.
 
 ---
 

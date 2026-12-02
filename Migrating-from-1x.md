@@ -11,11 +11,16 @@ SOAPEngine 2.0 is a rewrite in Swift. Most 1.x calls still compile, from Swift a
 
 - A **Swift delegate** must rename `soapEngine(_:didBeforeSending:)` to `soapEngine(_:didBeforeSendingURLRequest:)`, now with `URLRequest`. Otherwise it is never called.
 - Callbacks arrive on a **background thread**.
-- Closures, delegate and notifications are **all** called: a closure no longer replaces the delegate (exception: `didReceiveResponse` of the delegate is not called when the `didResponseCode` closure is set). Check that nothing runs twice.
+- Closures, delegate and notifications are **all** called.
+  - A closure no longer replaces the delegate.
+  - Exception: `didReceiveResponse` of the delegate is not called when the `didResponseCode` closure is set.
+  - Check that nothing runs twice.
 - Do not call a **sync** request on the main thread.
-- An operation may be [sent a second time](ASMX-Services) in one case: set `actionNamespaceSlash` correctly.
+- An operation may be [sent a second time](ASMX-Services) in one case.
+  - Set `actionNamespaceSlash` correctly.
 
-The full list is also in [MIGRATION.md](https://github.com/priore/SOAPEngine/blob/beta/2.0/MIGRATION.md). The [1.x documentation](Version-1x-Documentation) stays available.
+- The full list is also in [MIGRATION.md](https://github.com/priore/SOAPEngine/blob/beta/2.0/MIGRATION.md).
+- The [1.x documentation](Version-1x-Documentation) stays available.
 
 ---
 

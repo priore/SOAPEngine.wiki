@@ -13,7 +13,14 @@ init(username: String, password: String, realm: String?)
 init(username: String, password: String, email: String, signature: String? = nil)
 ```
 
-They create, in order: no authentication, a Bearer token, Basic, the type you choose, Digest, PayPal.
+They create, in order:
+
+- no authentication
+- a Bearer token
+- Basic
+- the type you choose
+- Digest
+- PayPal
 
 ### Properties
 

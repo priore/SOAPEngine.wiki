@@ -42,7 +42,9 @@ func prepareWithTypes() {
 <number xsi:type="int">5</number>
 ```
 
-A `Double` is declared as `double` and a `Float` as `float`. A `Date` is declared as `date` when `dateFormat` writes no time (as the default does), and as `dateTime` otherwise. Check what your service accepts.
+- A `Double` is declared as `double` and a `Float` as `float`.
+- A `Date` is declared as `date` when `dateFormat` writes no time (as the default does), and as `dateTime` otherwise.
+- Check what your service accepts.
 
 ## Reading is different
 

@@ -50,23 +50,46 @@ A signed request **needs** the certificate of the server, or it is not sent. Wit
 
 ## What is protected
 
-Only the **Body** and a time stamp are signed. The SOAP header, the HTTP headers and `SOAPAction` are not.
+- Only the **Body** and a time stamp are signed.
+- The SOAP header, the HTTP headers and `SOAPAction` are not.
 
 ## Replies
 
-A reply is accepted only if its signature is valid; the reply to an encrypted request must be encrypted. Only its Body is read.
+- A reply is accepted only if its signature is valid.
+- The reply to an encrypted request must be encrypted.
+- Only its Body is read.
 
-Server errors are often unsigned. With HTTP status 400 or more such an error is reported with a generic message. The text sent is in `userInfo`, under `SOAPEngine.unverifiedFaultStringKey`: **anyone could have written it**, so do not show it as a message of the server. It is cut to at most 1000 Unicode scalars.
+Server errors are often unsigned:
 
-The hooks that run before parsing receive the reply **before** it is verified. Do not repeat automatically, in a loop, a request whose reply cannot be verified: the encryption (AES-CBC) does not detect changes and data is decrypted before the signature is checked, so the time a refusal takes could help an attacker who sends many altered replies.
+- With HTTP status 400 or more such an error is reported with a generic message.
+- The text sent is in `userInfo`, under `SOAPEngine.unverifiedFaultStringKey`: **anyone could have written it**, so do not show it as a message of the server.
+- It is cut to at most 1000 Unicode scalars.
+
+The hooks that run before parsing receive the reply **before** it is verified.
+
+- Do not repeat automatically, in a loop, a request whose reply cannot be verified.
+  - The encryption (AES-CBC) does not detect changes.
+  - Data is decrypted before the signature is checked.
+  - So the time a refusal takes could help an attacker who sends many altered replies.
 
 A valid earlier reply could be sent again to you for some minutes: see [Bind a reply to its request](Signature-Confirmation).
 
 ## Which servers
 
-Format: WS-Security with X.509 certificates, RSA-SHA256 signature, AES-256-CBC data encryption with RSA-OAEP, signature before encryption and encrypted signature (the WCF default). **Checked with WCF only, SOAP 1.1 only.** The security of this code has been reviewed by an AI only: see [Known limitations](Known-Limitations). Secure conversation and derived keys are not supported.
+Format (the WCF default):
 
-Not possible together with REST, MTOM or WS-Security user name. Before macOS 15 (iOS 18, tvOS 18, watchOS 11), reading a `.p12` may add its private key to the user's keychain.
+- WS-Security with X.509 certificates
+- RSA-SHA256 signature
+- AES-256-CBC data encryption with RSA-OAEP
+- signature before encryption and encrypted signature
+
+Limits:
+
+- **Checked with WCF only, SOAP 1.1 only.**
+- The security of this code has been reviewed by an AI only: see [Known limitations](Known-Limitations).
+- Secure conversation and derived keys are not supported.
+- Not possible together with REST, MTOM or WS-Security user name.
+- Before macOS 15 (iOS 18, tvOS 18, watchOS 11), reading a `.p12` may add its private key to the user's keychain.
 
 For services that you do not trust, also set [limits](Limits-for-Untrusted-Services).
 

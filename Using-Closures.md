@@ -35,7 +35,11 @@ func callWithClosures() {
 | `didComplete` | with the result |
 | `didFailed` | with an error |
 
-For `didBeforeSendingURLRequest`, `didResponseCode` and `didBeforeParsingResponseData` see [Change the request, queues and cache](Advanced-Request-Control); for the progress ones [Progress and timeouts](Progress-and-Timeouts); for `didMimeParts` [MTOM: receive files](MTOM-Receive-Files).
+More details:
+
+- `didBeforeSendingURLRequest`, `didResponseCode` and `didBeforeParsingResponseData`: see [Change the request, queues and cache](Advanced-Request-Control).
+- The progress ones: see [Progress and timeouts](Progress-and-Timeouts).
+- `didMimeParts`: see [MTOM: receive files](MTOM-Receive-Files).
 
 ## Rules
 

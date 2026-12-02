@@ -64,7 +64,13 @@ This shows only where each value goes: add `didComplete` and `didFailed` before 
 
 ## Can the library read the WSDL?
 
-Yes: give the address ending with `?wsdl` (lowercase) and, as `soapAction`, only the name of the operation. SOAPEngine downloads the WSDL, finds the address and the SOAPAction, then calls the operation. Every call downloads the WSDL again, so prefer to read the values once and write them in your code. The namespace still follows `actionNamespaceSlash`.
+Yes:
+
+- Give the address ending with `?wsdl` (lowercase).
+- As `soapAction`, give only the name of the operation.
+- SOAPEngine downloads the WSDL, finds the address and the SOAPAction, then calls the operation.
+- Every call downloads the WSDL again, so prefer to read the values once and write them in your code.
+- The namespace still follows `actionNamespaceSlash`.
 
 ```swift
 import SOAPEngine
@@ -90,8 +96,12 @@ func callThroughWSDL() {
 ## Special cases
 
 - The SOAPAction contains `#`, as in `urn:example#SayHello`: write it as it is. The part before `#` is the namespace.
-- WCF service: set `soap.version = .version_wcf_1_1`. Its SOAPAction ends with the contract and the operation, as in `http://example.com/IService/SayHello`: SOAPEngine removes both to get the namespace. As above, set `actionNamespaceSlash = true` if the namespace ends with `/`.
-- The namespace or the name of the operation does not match the SOAPAction: pass as `soapAction` the namespace followed by the operation, and put the real SOAPAction in `soap.soapActionRequest`.
+- WCF service: set `soap.version = .version_wcf_1_1`.
+  - Its SOAPAction ends with the contract and the operation, as in `http://example.com/IService/SayHello`: SOAPEngine removes both to get the namespace.
+  - As above, set `actionNamespaceSlash = true` if the namespace ends with `/`.
+- The namespace or the name of the operation does not match the SOAPAction:
+  - pass as `soapAction` the namespace followed by the operation
+  - put the real SOAPAction in `soap.soapActionRequest`
 
 ---
 

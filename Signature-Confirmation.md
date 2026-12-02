@@ -1,4 +1,8 @@
-A signed reply proves who wrote it, not **which request** it answers. A reply carries a time stamp, and the library accepts it from 5 minutes before its creation to 5 minutes after its expiry. In that time an attacker could send you again an older, valid reply.
+A signed reply proves who wrote it, not **which request** it answers.
+
+- A reply carries a time stamp.
+- The library accepts it from 5 minutes before its creation to 5 minutes after its expiry.
+- In that time an attacker could send you again an older, valid reply.
 
 **Signature confirmation** (WS-Security 1.1) closes this: the server repeats, signed, the signature of your request.
 

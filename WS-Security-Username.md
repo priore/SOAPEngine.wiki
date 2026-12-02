@@ -49,11 +49,15 @@ With the text form the password travels readable inside the message: **always us
 
 ## Nonce and time
 
-Every request gets a new random `nonce` and creation time, so a server that refuses repetitions is satisfied. The `nonce` and `created` properties do not show these values. A value that **you** set is sent with every request, and a server may refuse it. If a server rejects valid logins, check that the clock of the device is correct.
+- Every request gets a new random `nonce` and creation time, so a server that refuses repetitions is satisfied.
+- The `nonce` and `created` properties do not show these values.
+- A value that **you** set is sent with every request, and a server may refuse it.
+- If a server rejects valid logins, check that the clock of the device is correct.
 
 ## Checked with
 
-The text form: a WCF service. The digest form: an independent implementation of the OASIS profile.
+- The text form: a WCF service.
+- The digest form: an independent implementation of the OASIS profile.
 
 WS-Security user name cannot be combined with [XML signature](XML-Signature-and-Encryption).
 

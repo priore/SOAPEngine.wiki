@@ -38,7 +38,9 @@ func saveProduct() {
 
 - **Names** must be those of the service, capital letters included.
 - **Order:** parameters are sent in the order in which you add them. Some services, WCF in particular, expect a precise order.
-- **Special characters** (`<`, `>`, `&`) are escaped for you: `"a < b"` is sent as `a &lt; b`. Only a complete [CDATA block](Controlling-the-XML) is left as it is; the server still reads its content as text. XML that **you** write as a [header](Custom-Header-and-Envelope) or envelope text is not escaped.
+- **Special characters** (`<`, `>`, `&`) are escaped for you: `"a < b"` is sent as `a &lt; b`.
+  - Only a complete [CDATA block](Controlling-the-XML) is left as it is; the server still reads its content as text.
+  - XML that **you** write as a [header](Custom-Header-and-Envelope) or envelope text is not escaped.
 - Calls can be chained: `soap.setParam(1, forKey: "a").setParam(2, forKey: "b")`.
 - A request takes the parameters with it. To throw away parameters that you prepared and did not send, call `clearValues()`.
 

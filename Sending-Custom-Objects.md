@@ -60,14 +60,19 @@ With `soap.setParam(authors, forKey: "authors", subKeyName: "writer")` the items
 ## Good to know
 
 - **Always give a `forKey`.** Without it the element of a single object is named `input`.
-- **Classes** work like structs; properties of the parent class come first. A property that points back to an object already being written is left out, so cycles do not loop.
+- **Classes** work like structs:
+  - properties of the parent class come first
+  - a property that points back to an object already being written is left out, so cycles do not loop
 - **`NSObject` subclasses** work too (checked with an `@objcMembers` class): their properties are sent.
 - **Type names with a prefix** (`ABCAuthor`) used as element names can be renamed: set `prefixObjectName = "ABC"` and `replacePrefixObjectName = ""` before the parameters.
 - **Property names** are used exactly: if the service wants `Title`, call the property `Title`.
 
 ## Leave properties out
 
-**Every stored property is sent, the private ones too.** To leave some out, adopt `SOAPExcludedParamsProtocol` and list their names in `excludedParams`. It works for structs and Swift classes, also nested in other values.
+**Every stored property is sent, the private ones too.**
+
+- To leave some out, adopt `SOAPExcludedParamsProtocol` and list their names in `excludedParams`.
+- It works for structs and Swift classes, also nested in other values.
 
 ```swift
 import SOAPEngine
@@ -84,9 +89,9 @@ func sendLogin() {
 }
 ```
 
-A tuple, or an `enum` with associated values (`Result` too), is sent as its description, which shows every property. When it holds a type with one of these protocols, **the request is not sent** and you get an error.
-
-An Objective-C class sends its declared properties only; to leave some of them out, adopt `SOAPExcludedParamsObjCProtocol`.
+- A tuple, or an `enum` with associated values (`Result` too), is sent as its description, which shows every property.
+  - When it holds a type with one of these protocols, **the request is not sent** and you get an error.
+- An Objective-C class sends its declared properties only; to leave some of them out, adopt `SOAPExcludedParamsObjCProtocol`.
 
 ---
 

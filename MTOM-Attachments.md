@@ -41,7 +41,9 @@ The library writes and reads all of this.
 
 ## Checked with
 
-MTOM was checked against WCF services, with SOAP 1.1 and SOAP 1.2. Other servers have not been tried. MTOM cannot be used together with [XML signature](XML-Signature-and-Encryption).
+- MTOM was checked against WCF services, with SOAP 1.1 and SOAP 1.2.
+- Other servers have not been tried.
+- MTOM cannot be used together with [XML signature](XML-Signature-and-Encryption).
 
 ---
 

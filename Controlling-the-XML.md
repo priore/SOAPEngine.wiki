@@ -11,7 +11,19 @@ Most services work with the default settings. Use these only when a service asks
 | `actionQuotes` | always puts the `SOAPAction` header between quotes |
 | `soapActionRequest` | sends this `SOAPAction` header instead of the one of the request |
 
-**Set before `setParam`** every setting that changes how parameters are written: `xsdDataTypes`, `escapingHTML`, `defaultTagName`, `dateFormat`, `replaceNillable`, `prefixObjectName`, `replacePrefixObjectName`, `encryptionPassword` and `encryptionMode`. With a password set too late the request is [not sent](AES256-Values).
+**Set before `setParam`** every setting that changes how parameters are written:
+
+- `xsdDataTypes`
+- `escapingHTML`
+- `defaultTagName`
+- `dateFormat`
+- `replaceNillable`
+- `prefixObjectName`
+- `replacePrefixObjectName`
+- `encryptionPassword`
+- `encryptionMode`
+
+With a password set too late the request is [not sent](AES256-Values).
 
 ## CDATA
 
